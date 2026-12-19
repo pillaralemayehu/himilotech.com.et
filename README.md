@@ -3,13 +3,11 @@
 A complete institutional website with a built-in content management system.
 
 - **Frontend:** Next.js 16 (App Router), React 19, Tailwind CSS 4, Framer Motion
-- **Backend:** Next.js server actions and route handlers, Prisma ORM, MySQL
+- **Backend:** Next.js server actions and route handlers, Prisma ORM, PostgreSQL
 - **CMS:** custom admin at `/admin` with secure sign-in, roles, page content, collections, media library, inquiry inbox, CSV export and an activity log
 - **Hosting:** built for Vercel (any Node 20+ host also works)
 
 ---
-
-> **Hosting note:** this copy is configured for MySQL and for Plesk/Linux hosting. Build with `npm run build` (uses Webpack), then `npm run db:deploy` and `npm run db:seed`. See DEPLOY-PLESK.md.
 
 ## 1. Sitemap
 
@@ -35,7 +33,9 @@ The original single-page concept (Our works, Why Himilo, Leadership, Process, Bl
 └── /legal/privacy · /legal/terms · /legal/security
 ```
 
-**Navigation:** the logo sits at the exact horizontal centre of the header (a three-column grid with equal side columns). Left: About ▾, Services ▾, Work. Right: Insights ▾, Careers, Contact. A slim utility bar above it carries email, phone and the "Start a project" call to action. On mobile, the logo stays centred with a full-screen menu drawer. All menu items are editable in the CMS (Page content › Navigation menus).
+**Navigation (Dec 2026 restyle):** a three-tier header. A dark utility bar (email, Careers, Resources, Contact), a white brand row with the logo on the left and the phone number plus "Start a project" button on the right, and a floating glass pill menu: Home, About ▾, Services ▾, Work, Insights ▾, Careers, Contact. Each ▾ item opens a full-width mega menu with an introduction panel, link columns with hexagon icons, and a feature card with an image. In the CMS (Page content › Navigation menus) every dropdown link can now have a **column heading** and an **icon**, and each menu item has optional **mega menu introduction**, **feature card title/text/image/link** fields. On mobile, a full-screen drawer lists everything.
+
+**Home page (Dec 2026 restyle):** hero with a 3D honeycomb of brand illustrations, four numbered quick-action cards (CMS block "Quick actions"), introduction with a hexagon image cluster, a horizontally scrolling services rail with step counter and tabs, Why HimiloX timeline, featured work with key figures, process timeline, **Meet the team** (portrait photo, role and background for each person, from the Team collection; heading in CMS block "Meet the team heading"), testimonials, newsroom and resources, and a contact band. Brand illustrations from the services content pack live in `public/images/services/` and are used wherever a service has no uploaded image.
 
 If you have a different official sitemap, the menus, page copy and collections can be adjusted in the CMS; new page types need a small code change.
 
@@ -47,7 +47,7 @@ If you have a different official sitemap, the menus, page copy and collections c
 
 ## 3. Run locally
 
-Requirements: Node.js 20.9+ and MySQL 8 / MariaDB 10.5+.
+Requirements: Node.js 20.9+ and PostgreSQL 14+ (local, Docker, or a free Neon database).
 
 ```bash
 cp .env.example .env          # then fill in DATABASE_URL, DIRECT_URL, AUTH_SECRET, SEED_ADMIN_*
