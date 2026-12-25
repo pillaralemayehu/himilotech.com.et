@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { Icon } from "@/lib/icons";
 import { cn, safeHref, SITE_URL } from "@/lib/utils";
 import { Reveal } from "./Reveal";
@@ -15,7 +15,7 @@ export function SectionHeading({ eyebrow, title, intro, align = "left", dark = f
     <Reveal className={cn("mb-12 flex flex-col gap-6 md:mb-16", align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between", className)}>
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
         {eyebrow && (
-          <p className={cn(dark ? "eyebrow-dark" : "eyebrow", "flex items-center gap-3", align === "center" && "justify-center")}>
+          <p className={cn("eyebrow-mono flex items-center gap-3", dark && "text-gold", align === "center" && "justify-center")}>
             <span className="h-px w-8 bg-gold" aria-hidden="true" />
             {eyebrow}
           </p>
@@ -59,7 +59,7 @@ export function Breadcrumbs({ items, dark = false }: { items: Crumb[]; dark?: bo
 /** Hero used by every inner page. */
 export function PageHero({ eyebrow, title, intro, crumbs, children, meta }: { eyebrow?: string; title: string; intro?: string; crumbs: Crumb[]; children?: React.ReactNode; meta?: React.ReactNode }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-sand">
+    <section className="dot-grid relative overflow-hidden border-b border-line bg-sand">
       <div className="pointer-events-none absolute -right-40 top-1/2 hidden h-[640px] w-[640px] -translate-y-1/2 md:block" aria-hidden="true">
         <svg viewBox="-320 -320 640 640" className="h-full w-full">
           {[300, 240, 180].map((r, i) => (
@@ -71,7 +71,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, children, meta }: { ey
         </svg>
         <Emblem className="absolute inset-[30%] opacity-[0.10]" ink="#0E0F0C" gold="#0E0F0C" knock="#EFE9DC" />
       </div>
-      <div className="wrap relative py-14 md:py-20">
+      <div className="wrap relative pb-14 pt-24 md:pb-20 md:pt-28">
         <Breadcrumbs items={crumbs} />
         <Reveal className="mt-8 max-w-3xl">
           {eyebrow && (
@@ -108,13 +108,49 @@ export function Markdown({ children, className, dark }: { children?: string | nu
   );
 }
 
+const CHIP = {
+  gold: "bg-ink text-gold",
+  ink: "bg-gold text-ink",
+  ghost: "bg-ink text-ivory",
+  "ghost-dark": "bg-ivory text-ink",
+} as const;
+
+/** Pill button with a round arrow chip, in the style of the reference site. */
 export function ButtonLink({ href, children, variant = "gold", className }: { href: string; children: React.ReactNode; variant?: "gold" | "ink" | "ghost" | "ghost-dark"; className?: string }) {
   const cls = { gold: "btn-gold", ink: "btn-ink", ghost: "btn-ghost", "ghost-dark": "btn-ghost-dark" }[variant];
   return (
     <Link href={safeHref(href)} className={cn(cls, "group", className)}>
       {children}
-      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+      <ArrowChip className={CHIP[variant]} />
     </Link>
+  );
+}
+
+export function ArrowChip({ className }: { className?: string }) {
+  return (
+    <span className={cn("arrow-chip group-hover:rotate-45", className)} aria-hidden="true">
+      <ArrowUpRight className="h-4 w-4" />
+    </span>
+  );
+}
+
+/** Hexagon badge holding an icon, used in menus and cards. */
+export function HexIcon({ name, className, dark }: { name?: string | null; className?: string; dark?: boolean }) {
+  return (
+    <span className={cn("hex grid h-11 w-12 shrink-0 place-items-center transition-colors duration-300", dark ? "bg-ivory/10 text-gold" : "bg-sand text-gold-deep group-hover:bg-gold group-hover:text-ink", className)}>
+      <Icon name={name} className="h-[18px] w-[18px]" />
+    </span>
+  );
+}
+
+/** Mono step counter such as 01 —— 04. */
+export function StepCount({ n, total, dark }: { n: number; total: number; dark?: boolean }) {
+  return (
+    <p className={cn("flex items-center gap-2.5 font-mono text-[12px] font-semibold", dark ? "text-gold" : "text-gold-deep")}>
+      {String(n).padStart(2, "0")}
+      <span className="h-px w-6 bg-gold" aria-hidden="true" />
+      <span className={dark ? "text-ivory/45" : "text-mist"}>{String(total).padStart(2, "0")}</span>
+    </p>
   );
 }
 

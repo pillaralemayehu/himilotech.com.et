@@ -26,7 +26,7 @@ export default async function PostPage({ params }: P) {
     <>
       <article>
         <header className="border-b border-line bg-sand">
-          <div className="wrap max-w-4xl py-14 md:py-20">
+          <div className="wrap max-w-4xl pb-14 pt-24 md:pb-20 md:pt-28">
             <Breadcrumbs items={[{ label: "Insights", href: "/insights" }, { label: p.title }]} />
             <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-mute">
               <Link href={`/insights?category=${encodeURIComponent(p.category)}`} className="chip">{p.category}</Link>

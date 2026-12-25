@@ -25,6 +25,24 @@ const linkFields: Field[] = [
   { name: "href", label: "Link (e.g. /services or https://…)", type: "url", required: true },
 ];
 
+/** Extra fields that shape each mega menu panel (all optional). */
+const megaFields: Field[] = [
+  {
+    name: "children", label: "Dropdown links (when Dropdown = manual)", type: "list", itemLabel: "Link",
+    fields: [
+      ...linkFields,
+      { name: "description", label: "Short description", type: "text" },
+      { name: "group", label: "Column heading", type: "text", help: "Links with the same heading are shown together in one column." },
+      { name: "icon", label: "Icon", type: "icon" },
+    ],
+  },
+  { name: "intro", label: "Mega menu: introduction", type: "textarea", help: "Short text in the left panel of the dropdown." },
+  { name: "featureTitle", label: "Mega menu: feature card title", type: "text" },
+  { name: "featureText", label: "Mega menu: feature card text", type: "textarea" },
+  { name: "featureImage", label: "Mega menu: feature card image", type: "image" },
+  { name: "featureLink", label: "Mega menu: feature card link", type: "list", itemLabel: "Link", fields: linkFields },
+];
+
 export const BLOCKS: BlockDef[] = [
   // ───────────────────────── Site-wide ─────────────────────────
   {
@@ -87,7 +105,7 @@ export const BLOCKS: BlockDef[] = [
         fields: [
           ...linkFields,
           { name: "dropdown", label: "Dropdown", type: "select", options: ["none", "manual", "services"], help: "\"services\" lists every published service automatically." },
-          { name: "children", label: "Dropdown links (when Dropdown = manual)", type: "list", itemLabel: "Link", fields: [...linkFields, { name: "description", label: "Short description", type: "text" }] },
+          ...megaFields,
         ],
       },
       {
@@ -95,7 +113,7 @@ export const BLOCKS: BlockDef[] = [
         fields: [
           ...linkFields,
           { name: "dropdown", label: "Dropdown", type: "select", options: ["none", "manual", "services"] },
-          { name: "children", label: "Dropdown links (when Dropdown = manual)", type: "list", itemLabel: "Link", fields: [...linkFields, { name: "description", label: "Short description", type: "text" }] },
+          ...megaFields,
         ],
       },
       { name: "cta", label: "Header button", type: "list", itemLabel: "Button", fields: linkFields, help: "Only the first item is used." },
@@ -108,22 +126,39 @@ export const BLOCKS: BlockDef[] = [
       left: [
         {
           label: "About", href: "/about", dropdown: "manual",
+          intro: "Who we are, the people who lead our work and how we deliver systems that hold up at national scale.",
+          featureTitle: "Built for institutions that cannot afford to fail",
+          featureText: "Principal-led engineering from Addis Ababa, for ministries, banks and enterprises.",
+          featureImage: "/images/services/01-digitalization-audit.jpg",
+          featureLink: [{ label: "Read our story", href: "/about" }],
           children: [
-            { label: "Who we are", href: "/about", description: "Our story, mission and values" },
-            { label: "Leadership", href: "/about/leadership", description: "The people steering HimiloX" },
-            { label: "Why HimiloX", href: "/about/why-himilox", description: "How we are different to work with" },
-            { label: "How we work", href: "/about/process", description: "Our six-step delivery method" },
+            { label: "Who we are", href: "/about", description: "Our story, mission and values", group: "The company", icon: "Building2" },
+            { label: "Why HimiloX", href: "/about/why-himilox", description: "How we are different to work with", group: "The company", icon: "Award" },
+            { label: "Leadership", href: "/about/leadership", description: "The people steering HimiloX", group: "People & method", icon: "Users" },
+            { label: "How we work", href: "/about/process", description: "Our six-step delivery method", group: "People & method", icon: "GitBranch" },
           ],
         },
-        { label: "Services", href: "/services", dropdown: "services", children: [] },
+        {
+          label: "Services", href: "/services", dropdown: "services", children: [],
+          intro: "Find the service that matches what your team needs, from first audit to a system running in production.",
+          featureTitle: "Not sure where to start?",
+          featureText: "Book a digitalization audit and leave with a clear, costed roadmap.",
+          featureImage: "/images/services/08-ai-solutions.jpg",
+          featureLink: [{ label: "Start a project", href: "/start-a-project" }],
+        },
         { label: "Work", href: "/work", dropdown: "none", children: [] },
       ],
       right: [
         {
           label: "Insights", href: "/insights", dropdown: "manual",
+          intro: "News, engineering notes and resources from the HimiloX team.",
+          featureTitle: "Company profile",
+          featureText: "Download our capabilities, references and delivery approach in one document.",
+          featureImage: "/images/services/02-web-design-development.jpg",
+          featureLink: [{ label: "Go to resources", href: "/resources" }],
           children: [
-            { label: "News & articles", href: "/insights", description: "Announcements and engineering notes" },
-            { label: "Resources", href: "/resources", description: "Company profile, guides and papers" },
+            { label: "News & articles", href: "/insights", description: "Announcements and engineering notes", group: "Read", icon: "Lightbulb" },
+            { label: "Resources", href: "/resources", description: "Company profile, guides and papers", group: "Download", icon: "ClipboardCheck" },
           ],
         },
         { label: "Careers", href: "/careers", dropdown: "none", children: [] },
@@ -217,6 +252,46 @@ export const BLOCKS: BlockDef[] = [
         { icon: "Layers", title: "A modern, proven stack", text: "Battle-tested frameworks, containerised architecture and current AI tooling from day one, with no legacy debt baked in.", metric: "Zero-debt blueprint" },
         { icon: "Handshake", title: "Agile and transparent", text: "Weekly demos, shared metrics, direct channels to the team and full ownership of your source code.", metric: "No vendor lock-in" },
       ],
+    },
+  },
+  {
+    key: "home.quick",
+    label: "Quick actions",
+    group: "Home page",
+    path: "/",
+    description: "The four numbered cards just below the hero.",
+    fields: [
+      {
+        name: "items", label: "Cards", type: "list", itemLabel: "Card", wide: true,
+        fields: [
+          { name: "icon", label: "Icon", type: "icon" },
+          { name: "title", label: "Title", type: "text" },
+          { name: "text", label: "Text", type: "text" },
+          { name: "href", label: "Link", type: "url" },
+        ],
+      },
+    ],
+    defaults: {
+      items: [
+        { icon: "Rocket", title: "Start a project", text: "Share a brief and get a plan within a week", href: "/start-a-project" },
+        { icon: "Layers", title: "Explore our services", text: "AI, software, mobile, web, ERP and more", href: "/services" },
+        { icon: "Award", title: "See our work", text: "Platforms we built and still operate", href: "/work" },
+        { icon: "Handshake", title: "Talk to our team", text: "Questions, partnerships and support", href: "/contact" },
+      ],
+    },
+  },
+  {
+    key: "home.team",
+    label: "Meet the team heading",
+    group: "Home page",
+    path: "/",
+    description: "Heading for the Meet the team section. Photos, roles and backgrounds are managed under Team.",
+    fields: [...heading, { name: "link", label: "Link", type: "list", itemLabel: "Link", fields: linkFields }],
+    defaults: {
+      eyebrow: "Meet the team",
+      title: "The people behind every system we ship",
+      intro: "Senior engineers, designers and strategists who lead each engagement from the first workshop to go-live.",
+      link: [{ label: "Full leadership team", href: "/about/leadership" }],
     },
   },
   {

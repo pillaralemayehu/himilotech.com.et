@@ -8,7 +8,7 @@ export const ICONS = {
   Heart: L.Heart, Target: L.Target, Lightbulb: L.Lightbulb, PenTool: L.PenTool, GitBranch: L.GitBranch,
   Rocket: L.Rocket, Shield: L.Shield, ShieldCheck: L.ShieldCheck, Users: L.Users, Building2: L.Building2,
   Landmark: L.Landmark, Factory: L.Factory, Truck: L.Truck, HeartPulse: L.HeartPulse, GraduationCap: L.GraduationCap,
-  Banknote: L.Banknote, Cpu: L.Cpu, Cloud: L.Cloud, Lock: L.Lock, Sparkles: L.Sparkles, Compass: L.Compass,
+  Banknote: L.Banknote, Camera: L.Camera, ClipboardCheck: L.ClipboardCheck, Palette: L.Palette, Video: L.Video, Cpu: L.Cpu, Cloud: L.Cloud, Lock: L.Lock, Sparkles: L.Sparkles, Compass: L.Compass,
   Award: L.Award, Clock: L.Clock, Database: L.Database, Server: L.Server, Wheat: L.Wheat, Radio: L.Radio, Scale: L.Scale,
 } satisfies Record<string, LucideIcon>;
 

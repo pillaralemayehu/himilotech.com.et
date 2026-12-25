@@ -1,0 +1,19 @@
+[Unit]
+Description=HimiloX website (Next.js)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=himilox
+Group=himilox
+WorkingDirectory=/srv/himilox/app
+EnvironmentFile=/srv/himilox/app/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope";
-import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 import { SITE_URL } from "@/lib/utils";
 

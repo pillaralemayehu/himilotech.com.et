@@ -10,13 +10,14 @@ export async function Footer() {
   const [nav, s] = await Promise.all([getNavigation(), getSettings()]);
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden bg-ink text-ivory/70">
+    <footer className="dot-grid-dark relative overflow-hidden bg-ink text-ivory/70">
       <Emblem className="pointer-events-none absolute -right-24 -bottom-32 h-[520px] w-[520px] opacity-[0.04]" ink="#F7F4EC" knock="#0E0F0C" gold="#F7F4EC" />
-      <div className="wrap relative pt-20 pb-10">
+      <p className="pointer-events-none absolute -bottom-[0.18em] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[22vw] font-bold leading-none tracking-[-0.06em] text-ivory/[0.035] lg:text-[16rem]" aria-hidden="true">HimiloX</p>
+      <div className="wrap relative pb-28 pt-20 lg:pb-44">
         <div className="grid gap-14 lg:grid-cols-[1fr_2.4fr]">
           <div>
-            <Link href="/" aria-label="HimiloX home" className="inline-block text-[17px]">
-              <Logo tone="light" customSrc={s.logo || undefined} suffix={s.companySuffix} />
+            <Link href="/" aria-label="HimiloX home" className="inline-flex rounded-2xl bg-white px-5 py-3.5 text-[13px]">
+              <Logo customSrc={s.logo || undefined} suffix={s.companySuffix} />
             </Link>
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed">{s.tagline}</p>
             <ul className="mt-6 flex gap-2.5" aria-label="Social media">
@@ -32,7 +33,7 @@ export async function Footer() {
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.6fr]">
             {(nav.footer as Blk[] | undefined)?.map((col) => (
               <div key={col.title}>
-                <h2 className="font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-gold">{col.title}</h2>
+                <h2 className="font-display text-[11.5px] font-bold uppercase tracking-[0.18em] text-ivory/90">{col.title}</h2>
                 <ul className="mt-5 grid gap-3 text-[15px]">
                   {(col.links as Blk[]).map((l) => (
                     <li key={l.href + l.label}>
@@ -43,7 +44,7 @@ export async function Footer() {
               </div>
             ))}
             <div>
-              <h2 className="font-display text-[12px] font-semibold uppercase tracking-[0.2em] text-gold">Reach us</h2>
+              <h2 className="font-display text-[11.5px] font-bold uppercase tracking-[0.18em] text-ivory/90">Reach us</h2>
               <ul className="mt-5 grid gap-3 text-[15px]">
                 {(s.emails as string[] | undefined)?.slice(0, 2).map((e) => (
                   <li key={e}><a href={`mailto:${e}`} className="flex items-start gap-2 hover:text-ivory"><Mail className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />{e}</a></li>
@@ -57,6 +58,7 @@ export async function Footer() {
                   </li>
                 )}
               </ul>
+              <Link href="/contact" className="btn-gold group mt-6">Contact us <span className="arrow-chip bg-ink text-gold group-hover:rotate-45" aria-hidden="true"><ArrowUpRight className="h-4 w-4" /></span></Link>
             </div>
           </div>
         </div>

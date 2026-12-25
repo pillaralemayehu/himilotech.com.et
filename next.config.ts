@@ -11,6 +11,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
+    // Self-hosted (TeleCloud): CMS uploads are written to public/uploads after the build and served by Nginx,
+    // which the Next.js image optimizer cannot read. Serve images as-is.
+    unoptimized: process.env.SELF_HOSTED === "1",
     remotePatterns: [
       { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
     ],

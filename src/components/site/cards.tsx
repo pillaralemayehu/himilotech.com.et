@@ -137,3 +137,45 @@ export function JobRow({ j }: { j: Job }) {
     </Link>
   );
 }
+
+/**
+ * Profile card for the home page "Meet the team" section: a large portrait
+ * (or a monogram when no photo is uploaded), the role, and a short
+ * professional background.
+ */
+export function TeamProfile({ m, delay = 0 }: { m: TeamMember; delay?: number }) {
+  const initials = m.name.replace(/^(Dr\.?|Eng\.?)\s+/i, "").split(/\s+/).map((x) => x[0]).slice(0, 2).join("");
+  return (
+    <Reveal delay={delay} className="h-full">
+      <article className="panel group flex h-full flex-col overflow-hidden p-2.5 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_40px_80px_-45px_rgba(14,15,12,.55)]">
+        <div className="relative aspect-[4/4.2] overflow-hidden rounded-[1.15rem] bg-ink">
+          {m.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={m.photo} alt={`Portrait of ${m.name}`} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />
+          ) : (
+            <div className="dot-grid-dark relative grid h-full w-full place-items-center bg-[radial-gradient(circle_at_50%_35%,#2f2a1c,#0e0f0c_70%)]" aria-hidden="true">
+              <span className="hex grid h-32 w-36 place-items-center bg-gradient-to-br from-gold to-gold-deep p-[3px]">
+                <span className="hex grid h-full w-full place-items-center bg-ink font-display text-4xl font-bold tracking-tight text-gold">{initials}</span>
+              </span>
+            </div>
+          )}
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/80 to-transparent" aria-hidden="true" />
+          <p className="absolute bottom-3 left-3 right-3 truncate rounded-full border border-white/20 bg-ink/50 px-3 py-1.5 text-center font-display text-[12px] font-semibold text-ivory backdrop-blur-md">
+            {m.group === "leadership" ? "Leadership" : "Practice lead"}
+          </p>
+        </div>
+        <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
+          <h3 className="font-display text-[1.25rem] font-bold tracking-tight text-ink">{m.name}</h3>
+          <p className="mt-1 text-[14px] font-semibold text-gold-deep">{m.role}</p>
+          <p className="mt-5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-mist">Background</p>
+          <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-mute line-clamp-4">{m.bio}</p>
+          {m.linkedin && (
+            <a href={safeHref(m.linkedin)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1.5 text-[13px] font-semibold text-mute transition-colors hover:border-ink hover:text-ink">
+              <SocialIcon platform="linkedin" /> LinkedIn
+            </a>
+          )}
+        </div>
+      </article>
+    </Reveal>
+  );
+}
