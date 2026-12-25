@@ -3,11 +3,13 @@
 A complete institutional website with a built-in content management system.
 
 - **Frontend:** Next.js 16 (App Router), React 19, Tailwind CSS 4, Framer Motion
-- **Backend:** Next.js server actions and route handlers, Prisma ORM, PostgreSQL
+- **Backend:** Next.js server actions and route handlers, Prisma ORM, MySQL
 - **CMS:** custom admin at `/admin` with secure sign-in, roles, page content, collections, media library, inquiry inbox, CSV export and an activity log
 - **Hosting:** built for Vercel (any Node 20+ host also works)
 
 ---
+
+> **Hosting note:** this copy is configured for MySQL and for Plesk/Linux hosting. Build with `npm run build` (uses Webpack), then `npm run db:deploy` and `npm run db:seed`. See DEPLOY-PLESK.md.
 
 ## 1. Sitemap
 
@@ -47,7 +49,7 @@ If you have a different official sitemap, the menus, page copy and collections c
 
 ## 3. Run locally
 
-Requirements: Node.js 20.9+ and PostgreSQL 14+ (local, Docker, or a free Neon database).
+Requirements: Node.js 20.9+ and MySQL 8 / MariaDB 10.5+.
 
 ```bash
 cp .env.example .env          # then fill in DATABASE_URL, DIRECT_URL, AUTH_SECRET, SEED_ADMIN_*
