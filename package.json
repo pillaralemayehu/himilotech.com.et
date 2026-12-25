@@ -2,19 +2,19 @@
   "name": "himilox-website",
   "version": "1.0.0",
   "private": true,
-  "description": "HimiloX Technologies PLC: institutional website and custom CMS (Next.js + Prisma + MySQL)",
+  "description": "HimiloX Technologies PLC: institutional website and custom CMS (Next.js + Prisma + PostgreSQL)",
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build --webpack",
-    "vercel-build": "prisma generate && prisma migrate deploy && next build",
+    "build": "export DIRECT_URL=${POSTGRES_URL_NON_POOLING:-${DATABASE_URL_UNPOOLED:-${DIRECT_URL:-$DATABASE_URL}}} && prisma generate && next build --webpack",
+    "vercel-build": "export DIRECT_URL=${POSTGRES_URL_NON_POOLING:-${DATABASE_URL_UNPOOLED:-${DIRECT_URL:-$DATABASE_URL}}} && prisma generate && prisma migrate deploy && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy",
-    "db:seed": "prisma db seed",
+    "db:deploy": "export DIRECT_URL=${POSTGRES_URL_NON_POOLING:-${DATABASE_URL_UNPOOLED:-${DIRECT_URL:-$DATABASE_URL}}} && prisma migrate deploy",
+    "db:seed": "export DIRECT_URL=${POSTGRES_URL_NON_POOLING:-${DATABASE_URL_UNPOOLED:-${DIRECT_URL:-$DATABASE_URL}}} && prisma db seed",
     "db:studio": "prisma studio",
     "admin:create": "tsx scripts/create-admin.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "export DIRECT_URL=${POSTGRES_URL_NON_POOLING:-${DATABASE_URL_UNPOOLED:-${DIRECT_URL:-$DATABASE_URL}}} && prisma generate"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
